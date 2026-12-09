@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheriff Department</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Oswald:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#e7e5dc; --surface:#f2f1ea; --fg:#1d2a22; --muted:#59645b; --line:#c9c8bb;
+  --accent:#2c5a44; --accent-fg:#f2f1ea; --brass:#8f6c1c; --chip:#dde3d8;
+  --f-display:'Oswald','Arial Narrow',sans-serif;
+  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#131a16; --surface:#1b251f; --fg:#e5e9e1; --muted:#9aa69c; --line:#2d3b32;
+  --accent:#6fae8c; --accent-fg:#10201a; --brass:#d3aa4c; --chip:#26352c; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.logo{width:76px;height:76px;flex:none;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;overflow:hidden;color:var(--brass)}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo svg{width:46px;height:46px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.05;margin:0;letter-spacing:.02em;text-transform:uppercase;direction:ltr;text-align:right}
+.sub{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.tools{margin-bottom:14px}
+.tools input{width:100%;padding:9px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+button.pill{font:inherit;font-size:.88rem;padding:5px 12px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+button.pill[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tier-h{font-size:.82rem;letter-spacing:.06em;color:var(--brass);font-weight:600;margin:22px 0 6px;display:flex;align-items:center;gap:10px}
+.tier-h::after{content:"";flex:1;height:1px;background:var(--line)}
+details{background:var(--surface);border:1px solid var(--line);margin-bottom:6px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:11px 14px;min-width:0}
+summary::-webkit-details-marker{display:none}
+.lvl{font-family:var(--f-display);font-size:1.15rem;color:var(--brass);width:2.2ch;flex:none;font-variant-numeric:tabular-nums;direction:ltr}
+.name{font-family:var(--f-display);font-size:1.2rem;letter-spacing:.02em;flex:1;min-width:0;direction:ltr;text-align:right;text-transform:uppercase;overflow-wrap:anywhere}
+.cnt{flex:none;font-size:.8rem;background:var(--accent);color:var(--accent-fg);min-width:1.6em;text-align:center;padding:0 6px}
+.chev{flex:none;width:10px;height:10px;border-inline-start:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details[open] .chev{transform:rotate(-135deg)}
+.body{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.body p{margin:12px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--chip);padding:2px 10px;font-size:.88rem}
+.chips li.none{background:transparent;color:var(--muted);padding-inline:0}
+.lbl{font-size:.8rem;color:var(--muted);margin:14px 0 6px;display:block}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <!-- لإضافة الشعار: ارفع صورة باسم logo.png بجانب هذا الملف -->
+      <img id="logoImg" src="logo.png" alt="شعار Sheriff Department" hidden onload="this.hidden=false;document.getElementById('logoPh').hidden=true">
+      <svg id="logoPh" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 2l4.2 9.6 7.6-6.9-.9 10.4 10.3-1.5-6.4 8.2 9.2 5-9.9 3.3 4.7 9.2-10.3-.9.1 10.4L24 38.6l-6.6 8.2.1-10.4-10.3.9 4.7-9.2L1.9 24.8l9.2-5-6.4-8.2 10.3 1.5-.9-10.4 7.6 6.9z" opacity=".9"/><circle cx="24" cy="24" r="6.5" fill="var(--surface)"/></svg>
+    </div>
+    <div>
+      <h1>Sheriff Department</h1>
+      <p class="sub">هيكل الرتب · ٢٠ رتبة من Cadet إلى Chief</p>
+    </div>
+  </header>
+
+  <div class="tools"><input type="search" id="q" placeholder="ابحث عن رتبة أو اسم" aria-label="ابحث عن رتبة أو اسم"></div>
+  <div class="tiers" id="tiers"></div>
+  <div id="list"></div>
+</div>
+
+<script>
+/* ==========================================================
+   عدّل الأسماء هنا
+   - اكتب كل اسم بين علامتي اقتباس " "
+   - افصل بين الأسماء بفاصلة ,
+   - مثال:  "Cadet": ["أحمد", "خالد"],
+   - لا تغيّر اسم الرتبة اللي على اليسار
+   ========================================================== */
+const MEMBERS = {
+  "Cadet": [],
+  "Solo Cadet": [],
+  "Officer I": [],
+  "Officer II": [],
+  "Officer III": [],
+  "Senior Officer": [],
+  "Sergeant": [],
+  "Staff Sergeant": [],
+  "First Sergeant": [],
+  "Lieutenant Of Sheriff": [],
+  "First Lieutenant Of Sheriff": [],
+  "Captain Of Sheriff": [],
+  "Colonel Of Sheriff": [],
+  "Commander Of Sheriff": [],
+  "High Commander Of Sheriff": [],
+  "General Of Sheriff": [],
+  "Asst. Chief Of Sheriff": [],
+  "D. Chief Of Sheriff": [],
+  "Chief Of Sheriff": [],
+  "Chief": []
+};
+
+/* ==========================================================
+   الرتب وأوصافها وصفاتها (تقدر تعدّلها بنفس الطريقة)
+   ========================================================== */
+const TIERS=[
+ {id:'t',name:'التدريب'},{id:'o',name:'الضباط'},{id:'n',name:'ضباط الصف'},
+ {id:'c',name:'القيادة الميدانية'},{id:'h',name:'القيادة العليا'}];
+const RANKS=[
+ ['Cadet','t','متدرب جديد يتعلم الأنظمة والأساسيات تحت إشراف مباشر.',['تحت التدريب','يرافق ضابط','يتعلم الأكواد']],
+ ['Solo Cadet','t','أنهى التدريب الأساسي ويتعامل مع البلاغات البسيطة بنفسه.',['بلاغات بسيطة','دوريات محدودة','تحت المتابعة']],
+ ['Officer I','o','ضابط ميداني بصلاحيات العمل الأساسية في الدوريات والبلاغات.',['دوريات','بلاغات عادية','القبض والتفتيش']],
+ ['Officer II','o','ضابط بخبرة أكبر يتولى بلاغات أوسع ويدعم المستجدين.',['خبرة ميدانية','دعم المستجدين','بلاغات متوسطة']],
+ ['Officer III','o','ضابط متمرس يُعتمد عليه في المواقف الصعبة والمداهمات.',['مواقف صعبة','مشاركة بالمداهمات','التزام عالي']],
+ ['Senior Officer','o','أعلى رتب الضباط، يشرف على الدوريات ويدرّب الجدد.',['تدريب الجدد','إشراف على دورية','قدوة بالانضباط']],
+ ['Sergeant','n','أول رتب الإشراف، يقود فريق صغير ويتابع انضباطه في الميدان.',['قيادة فريق','متابعة الانضباط','رفع التقارير']],
+ ['Staff Sergeant','n','يشرف على عدة فرق ويحل المشاكل الميدانية قبل تصعيدها.',['إشراف أوسع','حل المشاكل','تنسيق الدوريات']],
+ ['First Sergeant','n','حلقة الوصل بين الضباط والقيادة، ويضمن تنفيذ التعليمات.',['حلقة وصل','تنفيذ التعليمات','مسؤول عن الفريق']],
+ ['Lieutenant Of Sheriff','c','أول رتب القيادة، يدير وردية كاملة ويتخذ القرارات الميدانية.',['إدارة وردية','قرارات ميدانية','تقييم الأفراد']],
+ ['First Lieutenant Of Sheriff','c','يساعد في إدارة الأقسام ويتابع أداء الملازمين وضباط الصف.',['إدارة أقسام','متابعة الأداء','تقييم الترقيات']],
+ ['Captain Of Sheriff','c','قائد قسم أو وحدة، مسؤول عن خططها ونتائجها.',['قيادة وحدة','وضع الخطط','مسؤولية القسم']],
+ ['Colonel Of Sheriff','c','قيادة عملياتية رفيعة تشرف على عدة وحدات وتنسق بينها.',['إشراف عملياتي','تنسيق الوحدات','خبرة طويلة']],
+ ['Commander Of Sheriff','c','يقود العمليات الكبرى ويمثّل القطاع أمام القطاعات الأخرى.',['عمليات كبرى','تمثيل القطاع','قرارات حاسمة']],
+ ['High Commander Of Sheriff','c','قائد رفيع يرسم التوجه العملياتي ويدعم الإدارة العليا.',['توجه عملياتي','دعم الإدارة','حكمة بالقرار']],
+ ['General Of Sheriff','c','أعلى الرتب القيادية قبل الإدارة، يشارك في القرارات الاستراتيجية.',['قرارات استراتيجية','مرجع للقيادات','سمعة ممتازة']],
+ ['Asst. Chief Of Sheriff','h','مساعد رئيس القطاع، ينفذ توجيهاته ويدير الشؤون اليومية.',['مساعد الرئيس','شؤون يومية','صلاحيات إدارية']],
+ ['D. Chief Of Sheriff','h','نائب رئيس القطاع، ينوب عنه عند غيابه ويشاركه الإدارة.',['نائب الرئيس','ينوب عند الغياب','إدارة مشتركة']],
+ ['Chief Of Sheriff','h','رئيس قطاع الشيرف، المسؤول عن القطاع وسياساته وترقياته.',['رئيس القطاع','السياسات والترقيات','القرار النهائي']],
+ ['Chief','h','أعلى منصب في الهيكل، السلطة العليا على كل رتب القطاع.',['أعلى سلطة','المرجع الأخير','قدوة للجميع']]
+].map((r,i)=>({lvl:i+1,name:r[0],tier:r[1],desc:r[2],traits:r[3],members:MEMBERS[r[0]]||[]}));
+
+/* ---------- العرض (ما تحتاج تعدّل تحت) ---------- */
+let tier='all',query='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderTiers(){
+  const all=[{id:'all',name:'الكل'},...TIERS];
+  $('tiers').innerHTML=all.map(t=>`<button class="pill" type="button" data-t="${t.id}" aria-pressed="${t.id===tier}">${t.name}</button>`).join('');
+}
+function renderList(){
+  const q=query.trim().toLowerCase();
+  const rows=RANKS.filter(r=>(tier==='all'||r.tier===tier)&&(!q||r.name.toLowerCase().includes(q)||r.desc.includes(q)||r.traits.join(' ').includes(q)||r.members.some(m=>m.toLowerCase().includes(q))));
+  if(!rows.length){$('list').innerHTML='<p class="empty">ما فيه رتبة أو اسم بهذا البحث.</p>';return}
+  let out='',last='';
+  rows.forEach(r=>{
+    if(r.tier!==last){last=r.tier;out+=`<div class="tier-h">${TIERS.find(t=>t.id===r.tier).name}</div>`}
+    const names=r.members.length?r.members.map(m=>`<li>${esc(m)}</li>`).join(''):'<li class="none">ما أحد بهذي الرتبة بعد</li>';
+    out+=`<details><summary><span class="lvl">${r.lvl}</span><span class="name">${esc(r.name)}</span><span class="cnt">${r.members.length||''}</span><span class="chev"></span></summary>
+      <div class="body"><p>${esc(r.desc)}</p><ul class="chips">${r.traits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      <span class="lbl">الأعضاء (${r.members.length})</span><ul class="chips">${names}</ul></div></details>`;
+  });
+  $('list').innerHTML=out;
+}
+$('tiers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tier=b.dataset.t;renderTiers();renderList()});
+$('q').addEventListener('input',e=>{query=e.target.value;renderList()});
+renderTiers();renderList();
+</script>
+</body>
+</html>
